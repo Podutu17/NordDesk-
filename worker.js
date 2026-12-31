@@ -148,4 +148,7 @@ function getPageHTML(isPresentation) {
         if (dict[l] && dict[l][k]) el.textContent = dict[l][k];
       });
     }
-
+   </body>
+</html>`;
+}
+ 
