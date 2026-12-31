@@ -1,0 +1,5 @@
+{
+  "name": "norddesk",
+  "compatibility_date": "2026-12-31",
+  "main": "worker.js"
+}
