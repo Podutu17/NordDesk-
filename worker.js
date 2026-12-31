@@ -8,135 +8,71 @@ export default {
       "Referrer-Policy": "strict-origin-when-cross-origin"
     };
     if (url.pathname === "/api/version") {
-      return new Response(JSON.stringify({ version: "1.1.0", author: "Valer Dreptate" }), {
+      return new Response(JSON.stringify({ version: "1.2.0", author: "Valer Dreptate" }), {
         headers: { "Content-Type": "application/json" }
       });
     }
-    return new Response(renderHTML(url.pathname === "/presentation"), { headers });
+    return new Response(buildPage(url.pathname === "/presentation"), { headers });
   }
 };
 
-function renderHTML(isPres) {
+function buildPage(isPres) {
   const gh = "https://github.com";
   const pp = "https://paypal.com";
-  return `<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NordDesk — Open-Source IT Support</title>
-  <style>
-    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --primary: #2563eb; --primary-hover: #1d4ed8; --border: #e2e8f0; --green: #059669; --green-bg: #d1fae5; }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-    nav { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 0; position: sticky; top: 0; z-index: 10; }
-    .nav-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.25rem; }
-    .brand-icon { width: 32px; height: 32px; background: var(--primary); color: #fff; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem; }
-    .badge { background: var(--green-bg); color: var(--green); font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: 0.15s; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline { background: var(--card); border-color: var(--border); color: var(--text); }
-    .btn-outline:hover { background: #f1f5f9; }
-    .btn-soft { background: #eff6ff; color: var(--primary); }
-    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
-    select.lang { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 600; font-size: 0.85rem; }
-    .hero { text-align: center; padding: 64px 16px 48px; }
-    .hero h1 { font-size: 2.4rem; letter-spacing: -0.02em; margin: 16px auto; max-width: 720px; line-height: 1.2; }
-    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 620px; margin: 0 auto 28px; }
-    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0 48px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
-    .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
-    .stat-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-    .tab-btn { background: transparent; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; color: var(--muted); cursor: pointer; font-size: 0.92rem; }
-    .tab-btn.active { background: var(--primary); color: #fff; }
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    input, select.field { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; background: #fff; color: var(--text); }
-    .data-grid { width: 100%; border-collapse: collapse; margin-top: 16px; }
-    .data-grid th { text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); background: #f8fafc; }
-    .data-grid td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
-    .pill { padding: 3px 9px; border-radius: 99px; font-size: 0.78rem; font-weight: 600; background: #e2e8f0; }
-    .pill-open { background: #fef3c7; color: #b45309; }
-    .pill-done { background: var(--green-bg); color: var(--green); }
-    .hidden { display: none !important; }
-    footer { margin-top: 64px; padding: 28px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.88rem; }
-    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
-  </style>
-</head>
-<body>
-  <nav>
-    <div class="wrap nav-inner">
-      <a href="/presentation" class="brand">
-        <span class="brand-icon">N</span>
-        <span>NordDesk</span>
-        <span class="badge">Open-Source v1.1</span>
-      </a>
-      <div class="nav-actions">
-        <select id="langSelect" class="lang" onchange="changeLang(this.value)">
-          <option value="fr">FR · Français</option>
-          <option value="en">EN · English</option>
-          <option value="ro">RO · Română</option>
-          <option value="de">DE · Deutsch</option>
-          <option value="es">ES · Español</option>
-        </select>
-        <a href="${gh}" target="_blank" class="btn btn-outline" data-t="navGit">GitHub</a>
-        <a href="${pp}" target="_blank" class="btn btn-soft" data-t="navDonate">Soutenir (Don)</a>
-        ${isPres ? `<a href="/" class="btn btn-primary" data-t="navOpen">Ouvrir l'application</a>` : `<a href="/presentation" class="btn btn-outline" data-t="navPres">Présentation</a>`}
-      </div>
-    </div>
-  </nav>
+  const o = String.fromCharCode(60);
+  const c = String.fromCharCode(62);
+  const t = (tag, attr, inner) => o + tag + (attr ? " " + attr : "") + c + inner + o + "/" + tag + c;
+  const v = (tag, attr) => o + tag + (attr ? " " + attr : "") + c;
 
-  <div class="wrap">
-    ${isPres ? `
-    <section class="hero">
-      <span class="badge" data-t="heroBadge">100% Gratuit · Licence MIT · Code Ouvert</span>
-      <h1 data-t="heroTitle">La gestion du support IT et du parc informatique, simple et ouverte.</h1>
-      <p data-t="heroSub">Centralisez les tickets d'assistance, suivez votre inventaire matériel et collaborez avec votre équipe sans aucun abonnement.</p>
-      <div class="hero-btns">
-        <a href="/" class="btn btn-primary" data-t="heroCta">Accéder à l'espace de travail</a>
-        <a href="${gh}" target="_blank" class="btn btn-outline" data-t="heroGh">Télécharger le code (GitHub)</a>
-      </div>
-    </section>
-    <div class="grid-3">
-      <div class="card"><h3 data-t="c1Title">Gestion des Tickets</h3><p style="color:var(--muted)" data-t="c1Desc">Créez, priorisez et résolvez les demandes de support avec un suivi clair des statuts.</p></div>
-      <div class="card"><h3 data-t="c2Title">Inventaire Matériel</h3><p style="color:var(--muted)" data-t="c2Desc">Répertoriez ordinateurs, écrans, téléphones et serveurs avec leurs codes d'actif.</p></div>
-      <div class="card"><h3 data-t="c3Title">Sécurité & Mises à jour</h3><p style="color:var(--muted)" data-t="c3Desc">En-têtes HTTP sécurisés, stockage local rapide et vérification directe sur GitHub.</p></div>
-    </div>
-    ` : `
-    <main style="margin-top:28px;">
-      <div class="grid-4">
-        <div class="card"><div class="stat-num" id="stOpen">0</div><div class="stat-label" data-t="stOpen">Tickets ouverts</div></div>
-        <div class="card"><div class="stat-num" id="stDone">0</div><div class="stat-label" data-t="stDone">Tickets résolus</div></div>
-        <div class="card"><div class="stat-num" id="stAssets">0</div><div class="stat-label" data-t="stAssets">Équipements</div></div>
-        <div class="card"><div class="stat-num" id="stTeam">1</div><div class="stat-label" data-t="stTeam">Membres</div></div>
-      </div>
+  const css = `
+    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#64748b; --pri:#2563eb; --priH:#1d4ed8; --bd:#e2e8f0; --grn:#059669; --grnB:#d1fae5; }
+    * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:1040px; margin:0 auto; padding:0 18px; }
+    nav { background:var(--card); border-bottom:1px solid var(--bd); padding:14px 0; position:sticky; top:0; z-index:10; }
+    .navIn { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .brand { display:flex; align-items:center; gap:9px; text-decoration:none; color:var(--text); font-weight:800; font-size:1.2rem; }
+    .ico { width:30px; height:30px; background:var(--pri); color:#fff; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-weight:900; }
+    .bdg { background:var(--grnB); color:var(--grn); font-size:0.75rem; font-weight:700; padding:3px 10px; border-radius:99px; }
+    .acts { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:8px 15px; border-radius:8px; font-weight:600; font-size:0.88rem; text-decoration:none; cursor:pointer; border:1px solid transparent; }
+    .btnP { background:var(--pri); color:#fff; }
+    .btnO { background:var(--card); border-color:var(--bd); color:var(--text); }
+    .btnS { background:#eff6ff; color:var(--pri); }
+    .btnSm { padding:4px 9px; font-size:0.78rem; }
+    select.lng { padding:7px 9px; border-radius:8px; border:1px solid var(--bd); background:var(--card); font-weight:600; }
+    .hero { text-align:center; padding:56px 12px 40px; }
+    .hero h1 { font-size:2.2rem; margin:14px auto; max-width:700px; line-height:1.2; }
+    .hero p { color:var(--muted); font-size:1.05rem; max-width:600px; margin:0 auto 24px; }
+    .g3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin:20px 0 44px; }
+    .g4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-bottom:20px; }
+    .card { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:20px; }
+    .sNum { font-size:1.7rem; font-weight:800; color:var(--pri); }
+    .sLbl { font-size:0.82rem; color:var(--muted); font-weight:600; }
+    .tabs { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:18px; border-bottom:1px solid var(--bd); padding-bottom:10px; }
+    .tBtn { background:transparent; border:none; padding:7px 13px; border-radius:8px; font-weight:600; color:var(--muted); cursor:pointer; }
+    .tBtn.act { background:var(--pri); color:#fff; }
+    .fRow { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:12px; }
+    input, select.fld { width:100%; padding:9px 11px; border:1px solid var(--bd); border-radius:8px; font-size:0.9rem; }
+    .rowItem { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-bottom:1px solid var(--bd); flex-wrap:wrap; gap:8px; }
+    .pill { padding:2px 8px; border-radius:99px; font-size:0.75rem; font-weight:600; background:#e2e8f0; }
+    .pOpen { background:#fef3c7; color:#b45309; }
+    .pDone { background:var(--grnB); color:var(--grn); }
+    .hid { display:none !important; }
+    footer { margin-top:50px; padding:24px 0; border-top:1px solid var(--bd); text-align:center; color:var(--muted); font-size:0.86rem; }
+    footer a { color:var(--pri); text-decoration:none; font-weight:600; }
+  `;
 
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;" class="tabs">
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="tab-btn active" id="btn-tickets" onclick="switchTab('tickets')" data-t="tabTickets">Tickets</button>
-          <button type="button" class="tab-btn" id="btn-assets" onclick="switchTab('assets')" data-t="tabAssets">Équipements</button>
-          <button type="button" class="tab-btn" id="btn-team" onclick="switchTab('team')" data-t="tabTeam">Équipe</button>
-          <button type="button" class="tab-btn" id="btn-logs" onclick="switchTab('logs')" data-t="tabLogs">Historique</button>
-        </div>
-        <button type="button" class="btn btn-outline btn-sm" id="updBtn" onclick="checkUpd()" data-t="checkUpd">Vérifier les mises à jour</button>
-      </div>
+  const js = `
+    const I18N = {
+      fr: { nGh:"GitHub", nDon:"Soutenir (Don)", nOpen:"Ouvrir l'application", nPres:"Présentation", hBdg:"100% Gratuit · Licence MIT · Open-Source", hTit:"La gestion du support IT et du parc informatique, simple et ouverte.", hSub:"Centralisez les tickets d'assistance, suivez votre inventaire matériel et collaborez avec votre équipe sans aucun abonnement.", hCta:"Accéder à l'espace de travail", hGh:"Télécharger le code (GitHub)", c1T:"Gestion des Tickets", c1D:"Créez, priorisez et résolvez les demandes de support avec un suivi clair.", c2T:"Inventaire Matériel", c2D:"Répertoriez ordinateurs, écrans et serveurs avec leurs codes d'actif.", c3T:"Sécurité & Mises à jour", c3D:"En-têtes HTTP sécurisés et vérification directe sur GitHub.", sO:"Tickets ouverts", sD:"Tickets résolus", sA:"Équipements", sT:"Membres", t1:"Tickets", t2:"Équipements", t3:"Équipe", t4:"Historique", upd:"Vérifier les mises à jour", nt:"Nouveau ticket", na:"Nouvel équipement", tm:"Membres de l'équipe", lg:"Journal d'activité", add:"Ajouter", save:"Enregistrer", inv:"Inviter", fBy:"Créé par", fLic:"Projet Open-Source gratuit sous licence", fDon:"Faire un don libre (PayPal)" },
+      en: { nGh:"GitHub", nDon:"Support (Donate)", nOpen:"Open App", nPres:"Overview", hBdg:"100% Free · MIT License · Open Source", hTit:"IT support and hardware inventory management, simple and open.", hSub:"Centralize helpdesk tickets, track IT assets, and collaborate with your team with zero subscriptions.", hCta:"Open Workspace", hGh:"Download Code (GitHub)", c1T:"Ticket Management", c1D:"Create, prioritize, and resolve support requests with clear status tracking.", c2T:"IT Asset Inventory", c2D:"Track laptops, monitors, and servers with custom asset codes.", c3T:"Security & Updates", c3D:"Hardened HTTP headers and direct GitHub release checks.", sO:"Open Tickets", sD:"Resolved Tickets", sA:"Assets", sT:"Members", t1:"Tickets", t2:"Assets", t3:"Team", t4:"History", upd:"Check updates", nt:"New Ticket", na:"Add Equipment", tm:"Team Members", lg:"Activity Log", add:"Add", save:"Save", inv:"Invite", fBy:"Created by", fLic:"Free Open-Source project under", fDon:"Donate any amount (PayPal)" },
+      ro: { nGh:"GitHub", nDon:"Susține (Donație)", nOpen:"Deschide aplicația", nPres:"Prezentare", hBdg:"100% Gratuit · Licență MIT · Open-Source", hTit:"Suport IT și inventar echipamente, simplu și complet deschis.", hSub:"Centralizează tichetele de asistență, urmărește inventarul IT și colaborează cu echipa ta fără abonament.", hCta:"Intră în spațiul de lucru", hGh:"Descarcă codul (GitHub)", c1T:"Gestionare Tichete", c1D:"Creează, prioritizează și rezolvă cererile de suport ușor.", c2T:"Inventar Echipamente", c2D:"Înregistrează laptopuri, monitoare și servere cu coduri de inventar.", c3T:"Securitate & Actualizări", c3D:"Headere HTTP securizate și verificare directă pe GitHub.", sO:"Tichete deschise", sD:"Tichete rezolvate", sA:"Echipamente", sT:"Membri", t1:"Tichete", t2:"Echipamente", t3:"Echipă", t4:"Istoric", upd:"Verifică actualizările", nt:"Tichet nou", na:"Adaugă echipament", tm:"Membrii echipei", lg:"Jurnal activitate", add:"Adaugă", save:"Salvează", inv:"Invită", fBy:"Creat de", fLic:"Proiect Open-Source gratuit sub licența", fDon:"Donează orice sumă (PayPal)" },
+      de: { nGh:"GitHub", nDon:"Spenden", nOpen:"App öffnen", nPres:"Übersicht", hBdg:"100% Kostenlos · MIT-Lizenz · Open-Source", hTit:"IT-Support und Hardware-Inventar, einfach und offen.", hSub:"Verwalten Sie Support-Tickets und IT-Geräte mit Ihrem Team ohne Abonnement.", hCta:"Arbeitsbereich öffnen", hGh:"Code laden (GitHub)", c1T:"Ticket-Verwaltung", c1D:"Erstellen und lösen Sie Support-Anfragen übersichtlich.", c2T:"Hardware-Inventar", c2D:"Erfassen Sie Laptops, Monitore und Server.", c3T:"Sicherheit & Updates", c3D:"Sichere HTTP-Header und GitHub-Updateprüfung.", sO:"Offene Tickets", sD:"Gelöste Tickets", sA:"Geräte", sT:"Mitglieder", t1:"Tickets", t2:"Geräte", t3:"Team", t4:"Verlauf", upd:"Updates prüfen", nt:"Neues Ticket", na:"Gerät hinzufügen", tm:"Teammitglieder", lg:"Aktivitätsprotokoll", add:"Hinzufügen", save:"Speichern", inv:"Einladen", fBy:"Erstellt von", fLic:"Kostenloses Open-Source-Projekt unter", fDon:"Freiwillig spenden (PayPal)" },
+      es: { nGh:"GitHub", nDon:"Donar", nOpen:"Abrir App", nPres:"Presentación", hBdg:"100% Gratis · Licencia MIT · Open-Source", hTit:"Soporte IT e inventario de equipos, simple y abierto.", hSub:"Centraliza los tickets de soporte y el inventario con tu equipo sin suscripciones.", hCta:"Entrar al espacio", hGh:"Descargar código (GitHub)", c1T:"Gestión de Tickets", c1D:"Crea y resuelve solicitudes de soporte fácilmente.", c2T:"Inventario IT", c2D:"Registra portátiles, monitores y servidores.", c3T:"Seguridad y Updates", c3D:"Cabeceras HTTP seguras y comprobación en GitHub.", sO:"Tickets abiertos", sD:"Tickets resueltos", sA:"Equipos", sT:"Miembros", t1:"Tickets", t2:"Equipos", t3:"Equipo", t4:"Historial", upd:"Buscar updates", nt:"Nuevo ticket", na:"Añadir equipo", tm:"Miembros del equipo", lg:"Registro de actividad", add:"Añadir", save:"Guardar", inv:"Invitar", fBy:"Creado por", fLic:"Proyecto Open-Source gratuito bajo licencia", fDon:"Donar (PayPal)" }
+    };
+    function changeLang(l) {
 
-      <section id="panel-tickets" class="card">
-        <h3 style="margin-top:0" data-t="newTicket">Nouveau ticket de support</h3>
-        <div class="form-row">
-          <input id="tSub" data-p="phSub" placeholder="Sujet du problème">
-          <input id="tReq" data-p="phReq" placeholder="Demandeur">
-          <select id="tPrio" class="field">
-            <option value="Normale">Normale</option>
-            <option value="Élevée">Élevée</option>
-            <option value="Urgente">Urgente</option>
-          </select>
 
 
  
