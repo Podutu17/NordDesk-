@@ -58,9 +58,9 @@ function renderHTML(isPres) {
     .tab-btn.active { background: var(--primary); color: #fff; }
     .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
     input, select.field { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; background: #fff; color: var(--text); }
-    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
-    th { text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); background: #f8fafc; }
-    td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .data-grid { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    .data-grid th { text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); background: #f8fafc; }
+    .data-grid td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
     .pill { padding: 3px 9px; border-radius: 99px; font-size: 0.78rem; font-weight: 600; background: #e2e8f0; }
     .pill-open { background: #fef3c7; color: #b45309; }
     .pill-done { background: var(--green-bg); color: var(--green); }
@@ -137,5 +137,6 @@ function renderHTML(isPres) {
             <option value="Élevée">Élevée</option>
             <option value="Urgente">Urgente</option>
           </select>
+
 
  
