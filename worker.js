@@ -1,3 +1,4 @@
+cat <<'EOF' > worker.js
 const PAYPAL = "https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=dreptatevaler%40live.com&currency_code=EUR&item_name=NordDesk";
 const GITHUB = "https://github.com/Podutu17/NordDesk-";
 
@@ -52,3 +53,5 @@ export default {
     });
   }
 };
+EOF
+node --check worker.js
